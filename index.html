@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="Simulator latihan tes Kraepelin.">
+  <title>Kraepelin — Latihan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="app">
+    <section id="menuScreen" class="screen menu-screen">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Kraepelin latihan"><span class="mark">K</span><span>KRAEPELIN<span class="wordmark-dot">.</span></span></a>
+        <button type="button" id="historyBtn" class="text-button"><span class="history-icon">↗</span> Riwayat</button>
+      </header>
+
+      <div class="intro">
+        <p class="eyebrow">RUANG LATIHAN / 01</p>
+        <h1>Latih fokus.<br><em>Jaga ritme.</em></h1>
+        <p class="intro-copy">Simulasi tes hitung cepat untuk melatih konsentrasi, ketelitian, dan kecepatan kerja.</p>
+      </div>
+
+      <section class="instruction">
+        <div class="instruction-mark">i</div>
+        <div><strong>Cara mengerjakan</strong><p>Jumlahkan dua angka yang diberi tanda. Masukkan angka satuannya saja. Contoh: 7 + 8 = 15, jawab <b>5</b>.</p></div>
+      </section>
+
+      <div class="section-heading"><span>PILIH LATIHAN</span><span class="section-rule"></span><span class="muted-label">01 — 05</span></div>
+      <div id="levelList" class="levels">
+        <button type="button" class="level active" data-level="1"><span class="level-no">01</span><span class="level-name"><b>Pemanasan</b><small>Mulai dari ritme dasar</small></span><span class="level-meta">10 soal <i>·</i> 60 dtk</span><span class="level-arrow">↗</span></button>
+        <button type="button" class="level" data-level="2"><span class="level-no">02</span><span class="level-name"><b>Dasar</b><small>Bangun konsistensi</small></span><span class="level-meta">20 soal <i>·</i> 90 dtk</span><span class="level-arrow">↗</span></button>
+        <button type="button" class="level" data-level="3"><span class="level-no">03</span><span class="level-name"><b>Menengah</b><small>Naikkan kecepatan</small></span><span class="level-meta">30 soal <i>·</i> 120 dtk</span><span class="level-arrow">↗</span></button>
+        <button type="button" class="level" data-level="4"><span class="level-no">04</span><span class="level-name"><b>Intensif</b><small>Uji fokus lebih lama</small></span><span class="level-meta">50 soal <i>·</i> 180 dtk</span><span class="level-arrow">↗</span></button>
+        <button type="button" class="level" data-level="free"><span class="level-no">05</span><span class="level-name"><b>Atur sendiri</b><small>Tentukan target latihan</small></span><span class="level-meta">Bebas</span><span class="level-arrow">↗</span></button>
+      </div>
+
+      <div id="freeSettings" class="free" hidden>
+        <label>JUMLAH SOAL<input type="number" id="freeCount" min="1" max="500" value="40" inputmode="numeric"></label>
+        <label>WAKTU (DETIK)<input type="number" id="freeTime" min="10" max="3600" value="150" inputmode="numeric"></label>
+      </div>
+
+      <p id="menuError" class="error" role="alert"></p>
+      <button type="button" id="startBtn" class="start-button"><span>Mulai latihan</span><span class="start-arrow">→</span></button>
+      <footer class="menu-foot"><span>LATIHAN MANDIRI</span><span>OFFLINE • TANPA AKUN</span></footer>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen" hidden>
+      <header class="game-header">
+        <div class="game-brand"><span class="mark small-mark">K</span><span>SESI LATIHAN</span></div>
+        <div class="game-stats">
+          <div class="stat"><small>SOAL</small><b id="progressText">1/10</b></div>
+          <div class="stat timer-stat"><small>SISA WAKTU</small><b id="timerText">01:00</b></div>
+        </div>
+        <div class="game-actions">
+          <button type="button" id="pauseBtn" class="icon-button" aria-label="Jeda latihan" title="Jeda">Ⅱ</button>
+          <button type="button" id="restartBtn" class="icon-button" aria-label="Ulangi latihan" title="Ulangi">↻</button>
+        </div>
+      </header>
+      <div class="track"><div id="timeBar"></div></div>
+
+      <div class="play">
+        <div class="problem-label"><span>HITUNG ANGKA</span><span>JUMLAHKAN DUA ANGKA</span></div>
+        <div class="board">
+          <div class="digits">
+            <span id="digitNext2" class="digit dim"></span>
+            <span id="digitNext1" class="digit dim"></span>
+            <span id="digitTop" class="digit active"></span>
+            <span id="digitBottom" class="digit active"></span>
+            <span id="digitPrev" class="digit dim"></span>
+          </div>
+          <div class="answer">
+            <small>JAWABAN W/U</small>
+            <output id="answerBox">_</output>
+            <small id="lastText">&nbsp;</small>
+          </div>
+        </div>
+        <div class="input-caption"><span>MASUKKAN ANGKA SATUAN</span><span>0 — 9</span></div>
+        <div id="keypad" class="keypad">
+          <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+          <button type="button" data-key="back" class="alt">←</button><button type="button" data-key="0">0</button><button type="button" data-key="skip" class="alt">Lewati</button>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="overlay" hidden>
+        <p class="eyebrow">SESI DIHENTIKAN</p><h2>Ambil jeda.</h2><p class="overlay-copy">Waktu latihan berhenti sementara.</p>
+        <button type="button" id="resumeBtn" class="start-button"><span>Lanjutkan</span><span>→</span></button>
+        <button type="button" id="pauseRestartBtn" class="secondary-button">Ulangi dari awal</button>
+        <button type="button" id="quitBtn" class="plain-button">Kembali ke menu</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen" hidden>
+      <header class="topbar"><a class="wordmark" href="#"><span class="mark">K</span><span>KRAEPELIN<span class="wordmark-dot">.</span></span></a><span class="eyebrow">RINGKASAN SESI</span></header>
+      <div class="result-title"><p class="eyebrow">LATIHAN SELESAI</p><h1>Hasil <em>latihan.</em></h1><p id="finishReason" class="result-reason"></p><span id="resultMode" class="result-mode"></span></div>
+      <div class="scroll">
+        <div class="result-grid">
+          <div class="result-card featured"><small>BENAR</small><strong id="resCorrect">0</strong><span>jawaban tepat</span></div>
+          <div class="result-card"><small>SALAH</small><strong id="resWrong">0</strong><span>perlu diperiksa</span></div>
+          <div class="result-card"><small>KOSONG</small><strong id="resEmpty">0</strong><span>tidak dijawab</span></div>
+        </div>
+        <div class="detail-panel">
+          <div><span>Akurasi</span><b id="resAccuracy">0%</b></div>
+          <div><span>Kecepatan</span><b id="resSpeed">0</b></div>
+          <div><span>Rata-rata / jawaban</span><b id="resAverage">-</b></div>
+          <div><span>Durasi</span><b id="resDuration">0</b></div>
+        </div>
+        <div class="section-heading"><span>PEMBAHASAN</span><span class="section-rule"></span></div>
+        <ol id="reviewList" class="list"></ol>
+      </div>
+      <footer class="footer"><button type="button" id="againBtn" class="start-button"><span>Latihan lagi</span><span>→</span></button><button type="button" id="menuBtn" class="secondary-button">Menu</button></footer>
+    </section>
+
+    <section id="historyScreen" class="screen history-screen" hidden>
+      <header class="topbar"><a class="wordmark" href="#"><span class="mark">K</span><span>KRAEPELIN<span class="wordmark-dot">.</span></span></a><span class="eyebrow">CATATAN PROGRES</span></header>
+      <div class="result-title"><p class="eyebrow">ARSIP PRIBADI</p><h1>Riwayat <em>latihan.</em></h1><p class="result-reason">30 sesi terakhir tersimpan di perangkat ini.</p></div>
+      <div class="scroll"><p id="historyEmpty" class="empty-state">Belum ada latihan tersimpan.</p><ul id="historyList" class="list"></ul></div>
+      <footer class="footer"><button type="button" id="historyBackBtn" class="secondary-button">← Kembali</button><button type="button" id="clearBtn" class="secondary-button">Hapus riwayat</button></footer>
+    </section>
+  </main>
+  <noscript>Aktifkan JavaScript untuk menggunakan simulator ini.</noscript>
+</body>
+</html>
